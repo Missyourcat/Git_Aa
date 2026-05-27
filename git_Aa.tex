@@ -1,0 +1,503 @@
+\documentclass[a4paper, twocolumn, twoside, 10pt]{article}
+\usepackage[english]{babel}
+\usepackage[
+    inner=1cm,    % 内侧边距（靠近书脊）,稍微加大一点,防止字被装订遮住
+    outer=1cm,  % 外侧边距（靠近手边）,保持原样
+    top=1.5cm, 
+    bottom=1.5cm,
+]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath, amssymb} % 数学公式
+\usepackage{ctex}             % 中文支持
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[
+    unicode,
+    bookmarks=true,
+    bookmarksopen=true
+]{hyperref}
+\setlength{\columnseprule}{0.4pt}
+\setlength{\columnsep}{12pt}
+% 代码块样式
+\lstset{
+    basicstyle=\ttfamily\small,             % 基础字体为等宽小号字
+    backgroundcolor=\color{gray!5},         % 极淡的灰色背景，不抢眼
+    frame=leftline,                         % 仅保留左侧边框线
+    rulecolor=\color{blue!60},              % 左侧线条设为舒适的蓝色
+    framesep=1em,                           % 边框与内容的间距
+    breaklines=true,                        % 允许自动换行
+    xleftmargin=2.5em,                      % 增加左侧缩进，给线条留空间
+    breakatwhitespace=true,                 % 尽量在空白处换行
+    columns=flexible,                       % 灵活列宽，保持代码自然比例
+    % numbers=left,                           % 在左侧显示行号
+    numberstyle=\tiny\color{gray},          % 行号为灰色微小字体
+    keywordstyle=\color{blue!70!black}\bfseries, % 关键字加粗并使用深蓝色
+    commentstyle=\itshape\color{green!50!black}, % 注释使用斜体绿色
+    stringstyle=\color{orange},             % 字符串使用橙色突出显示
+    showstringspaces=false                  % 不显示字符串中的空格符号
+}
+\pagestyle{plain}
+
+\title{\heiti Git+Github} 
+
+\begin{document}
+
+\section{Git安装} 
+\subsection{各系统安装} 
+Windows 
+\begin{lstlisting} 
+https://git-scm.com/install/windows 
+\end{lstlisting} 
+Mac 
+\begin{lstlisting} 
+https://git-scm.com/install/mac 
+\end{lstlisting} 
+Linux 
+\begin{lstlisting} 
+https://git-scm.com/install/linux 
+\end{lstlisting} 
+
+\subsection{检验安装} 查看是否安装成功 
+\begin{lstlisting} 
+git --version 
+\end{lstlisting}
+
+\section{Git指令}
+
+\subsection{初始化}
+
+打开一个项目，进行初始化：
+\begin{lstlisting}
+git init
+\end{lstlisting}
+
+查看当前仓库状态：
+\begin{lstlisting}
+git status
+\end{lstlisting}
+
+忽略清单，声明文件不受到 Git 管理：
+\begin{lstlisting}
+.gitignore
+\end{lstlisting}
+
+添加文件到暂存区：
+\begin{lstlisting}
+git add <文件名>
+
+# 添加所有文件
+git add .
+\end{lstlisting}
+
+\subsection{提交}
+
+提交暂存区内容到本地仓库：
+\begin{lstlisting}
+git commit -m "提交说明"
+\end{lstlisting}
+
+查看提交记录：
+\begin{lstlisting}
+git log
+\end{lstlisting}
+
+简洁查看日志：
+\begin{lstlisting}
+git log --oneline
+\end{lstlisting}
+
+\subsection{回退}
+
+\subsubsection{discard（放弃本地修改）}
+
+作用：
+\begin{lstlisting}
+将工作区文件恢复到最近一次 commit 状态，
+未提交的修改会丢失。
+\end{lstlisting}
+
+旧版本写法：
+\begin{lstlisting}
+git checkout -- <文件名>
+\end{lstlisting}
+
+新版本推荐：
+\begin{lstlisting}
+git restore <文件名>
+\end{lstlisting}
+
+\subsubsection{reset（回退版本）}
+
+作用：
+\begin{lstlisting}
+HEAD 指针强制指向指定 Commit，
+后续提交会被删除。
+\end{lstlisting}
+
+指令：
+\begin{lstlisting}
+git reset --hard <CommitID>
+\end{lstlisting}
+
+注意：
+\begin{lstlisting}
+如果已经 push 到远程仓库，
+需要强制推送：
+git push -f
+\end{lstlisting}
+
+\subsubsection{revert（反向提交）}
+
+作用：
+\begin{lstlisting}
+新建一个“反操作提交”，
+不会删除历史记录。
+\end{lstlisting}
+
+指令：
+\begin{lstlisting}
+git revert <CommitID>
+\end{lstlisting}
+
+优点：
+\begin{lstlisting}
+安全，适合团队协作。
+\end{lstlisting}
+\subsection{分支创建}
+
+创建分支：
+\begin{lstlisting}
+git branch <分支名>
+\end{lstlisting}
+
+查看所有分支：
+\begin{lstlisting}
+git branch
+\end{lstlisting}
+
+创建并切换分支：
+\begin{lstlisting}
+git checkout -b <分支名>
+
+# 新版本推荐
+git switch -c <分支名>
+\end{lstlisting}
+
+切换分支：
+\begin{lstlisting}
+git checkout <分支名>
+
+# 新版本推荐
+git switch <分支名>
+\end{lstlisting}
+
+\subsection{分支合并}
+
+将当前分支合并指定分支：
+\begin{lstlisting}
+git merge <分支名>
+\end{lstlisting}
+
+例如：
+\begin{lstlisting}
+git checkout master
+git merge dev
+\end{lstlisting}
+
+含义：
+\begin{lstlisting}
+将 dev 分支代码合并到 master
+\end{lstlisting}
+
+\subsection{分支删除}
+
+删除已经合并的分支：
+\begin{lstlisting}
+git branch -d <分支名>
+\end{lstlisting}
+
+强制删除分支：
+\begin{lstlisting}
+git branch -D <分支名>
+\end{lstlisting}
+
+\subsection{基于master分支创建}
+
+先切换到 master：
+\begin{lstlisting}
+git checkout master
+\end{lstlisting}
+
+拉取最新代码：
+\begin{lstlisting}
+git pull
+\end{lstlisting}
+
+基于 master 创建新分支：
+\begin{lstlisting}
+git checkout -b feature/login
+\end{lstlisting}
+
+\subsection{Git WorkTree}
+
+作用：
+\begin{lstlisting}
+一个仓库同时检出多个分支，
+适合并行开发。
+\end{lstlisting}
+
+创建 worktree：
+\begin{lstlisting}
+git worktree add ../test-branch test
+\end{lstlisting}
+
+含义：
+\begin{lstlisting}
+在 ../test-branch 目录下，
+检出 test 分支。
+\end{lstlisting}
+
+查看 worktree：
+\begin{lstlisting}
+git worktree list
+\end{lstlisting}
+
+删除 worktree：
+\begin{lstlisting}
+git worktree remove <目录>
+\end{lstlisting}
+
+\subsection{冲突}
+
+冲突出现原因：
+\begin{lstlisting}
+多人修改同一文件同一位置。
+\end{lstlisting}
+
+冲突标记：
+\begin{lstlisting}
+<<<<<<< HEAD
+当前分支代码
+=======
+合并分支代码
+>>>>>>> dev
+\end{lstlisting}
+
+解决步骤：
+\begin{lstlisting}
+1. 手动修改文件
+2. 删除冲突标记
+3. git add .
+4. git commit
+\end{lstlisting}
+
+\subsection{Git Areas}
+
+工作区（Working Directory）
+\begin{lstlisting}
+正在开发修改的文件区域
+\end{lstlisting}
+
+暂存区（Stage / Index）
+\begin{lstlisting}
+git add 后进入暂存区
+\end{lstlisting}
+
+本地仓库（Local Repository）
+\begin{lstlisting}
+git commit 后保存的位置
+\end{lstlisting}
+
+远程仓库（Remote Repository）
+\begin{lstlisting}
+Github / Gitlab 等远程服务器
+\end{lstlisting}
+
+\section{Github}
+
+\subsection{初始化}
+
+关联远程仓库：
+\begin{lstlisting}
+git remote add origin <仓库地址>
+\end{lstlisting}
+
+推送代码：
+\begin{lstlisting}
+git push -u origin master
+\end{lstlisting}
+
+拉取代码：
+\begin{lstlisting}
+git pull
+\end{lstlisting}
+
+克隆仓库：
+\begin{lstlisting}
+git clone <仓库地址>
+\end{lstlisting}
+
+\subsection{issues}
+
+作用：
+\begin{lstlisting}
+用于 Bug 反馈、
+功能建议、
+任务讨论。
+\end{lstlisting}
+
+常见流程：
+\begin{lstlisting}
+1. 提出 Issue
+2. 分配负责人
+3. 修复问题
+4. 关闭 Issue
+\end{lstlisting}
+
+\subsection{多人协作}
+
+常见流程：
+\begin{lstlisting}
+1. pull 最新代码
+2. 创建自己分支
+3. 开发功能
+4. commit 提交
+5. push 到远程
+6. 发起 PR
+\end{lstlisting}
+
+\subsection{pull requests}
+
+作用：
+\begin{lstlisting}
+申请将代码合并到目标分支。
+\end{lstlisting}
+
+流程：
+\begin{lstlisting}
+1. push 分支
+2. 创建 Pull Request
+3. Code Review
+4. 合并代码
+\end{lstlisting}
+
+\subsection{fork}
+
+作用：
+\begin{lstlisting}
+复制别人的仓库到自己账号。
+\end{lstlisting}
+
+适用于：
+\begin{lstlisting}
+参与开源项目开发。
+\end{lstlisting}
+
+流程：
+\begin{lstlisting}
+1. Fork 仓库
+2. Clone 到本地
+3. 修改代码
+4. Push 到自己仓库
+5. 发起 Pull Request
+\end{lstlisting}
+
+\subsection{解决冲突}
+
+拉取代码时发生冲突：
+\begin{lstlisting}
+git pull
+\end{lstlisting}
+
+解决步骤：
+\begin{lstlisting}
+1. 修改冲突文件
+2. git add .
+3. git commit
+4. git push
+\end{lstlisting}
+
+\subsection{Cherry Pick}
+
+作用：
+\begin{lstlisting}
+将某一次提交复制到当前分支。
+\end{lstlisting}
+
+使用：
+\begin{lstlisting}
+git cherry-pick <CommitID>
+\end{lstlisting}
+
+适用场景：
+\begin{lstlisting}
+只想同步部分提交，
+不想合并整个分支。
+\end{lstlisting}
+
+\subsection{Stash}
+
+作用：
+\begin{lstlisting}
+临时保存当前工作区修改。
+\end{lstlisting}
+
+保存：
+\begin{lstlisting}
+git stash
+\end{lstlisting}
+
+查看 stash：
+\begin{lstlisting}
+git stash list
+\end{lstlisting}
+
+恢复 stash：
+\begin{lstlisting}
+git stash pop
+\end{lstlisting}
+
+\subsection{Rebase}
+
+作用：
+\begin{lstlisting}
+重新整理提交历史，
+让提交记录更线性。
+\end{lstlisting}
+
+使用：
+\begin{lstlisting}
+git rebase master
+\end{lstlisting}
+
+含义：
+\begin{lstlisting}
+将当前分支“移动”到 master 最新提交之后。
+\end{lstlisting}
+
+交互式 rebase：
+\begin{lstlisting}
+git rebase -i HEAD~3
+\end{lstlisting}
+
+常见用途：
+\begin{lstlisting}
+1. 合并多个 commit
+2. 修改 commit 信息
+3. 删除 commit
+\end{lstlisting}
+
+解决 rebase 冲突：
+\begin{lstlisting}
+1. 修改冲突
+2. git add .
+3. git rebase --continue
+\end{lstlisting}
+
+终止 rebase：
+\begin{lstlisting}
+git rebase --abort
+\end{lstlisting}
+
+\end{document}
